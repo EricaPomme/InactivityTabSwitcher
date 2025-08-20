@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Inactivity Tab Switcher",
+  "version": "1.0.0",
+  "description": "After N minutes of no DOM interaction, switch to a target tab and refresh it (or open it).",
+  "action": { "default_title": "Inactivity Tab Switcher" },
+  "permissions": ["tabs", "storage", "alarms", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Inactivity Tab Switcher — Options</title>
+  <style>
+    body { font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 1.5rem; }
+    label { display: block; margin: .5rem 0 .25rem; }
+    input { width: 24rem; max-width: 100%; padding: .35rem .5rem; }
+    .row { margin-bottom: .75rem; }
+    button { padding: .5rem .75rem; }
+  </style>
+</head>
+<body>
+  <h1>Inactivity Tab Switcher</h1>
+
+  <div class="row">
+    <label>Inactivity minutes (N):</label>
+    <input id="inactivityMinutes" type="number" min="1" step="1" placeholder="5" />
+  </div>
+
+  <div class="row">
+    <label>Match by Title keyword (substring, case-insensitive):</label>
+    <input id="titleKeyword" type="text" placeholder="Dashboard" />
+  </div>
+
+  <div class="row">
+    <label>Match by URL keyword (substring):</label>
+    <input id="urlKeyword" type="text" placeholder="https://example.com/" />
+  </div>
+
+  <div class="row">
+    <label>Open this URL if no tab matches:</label>
+    <input id="openUrlIfMissing" type="url" placeholder="https://example.com/" />
+  </div>
+
+<div class="row">
+  <label>
+    <input id="onlyActIfWindowFocused" type="checkbox" />
+    Only act if the window is currently focused (prevents any focus stealing)
+  </label>
+</div>
+
+
+  <button id="save">Save</button>
+  <span id="status" aria-live="polite" style="margin-left:.5rem;"></span>
+
+  <script src="options.js"></script>
+</body>
+</html>
